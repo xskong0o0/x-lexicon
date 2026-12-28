@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),c=require('../core');
+const now=Date.now();
+const a=c.clean({type:'word',text:' Aware ',cn:'感知',updatedAt:10,dueAt:now});
+assert.equal(a.id,c.idFor('word','aware'));assert.equal(c.classify('aware'),'word');assert.equal(c.classify('negative transfer'),'phrase');assert.equal(c.classify('I like this sentence.'),'sentence');
+assert.equal(c.merge([a],[{...a,updatedAt:11,cn:'意识到'}])[0].cn,'意识到');
+assert.equal(c.merge([a],[{...a,updatedAt:11,deleted:true}])[0].deleted,true);
+assert.equal(c.merge([{...a,updatedAt:11,deleted:true}],[a])[0].deleted,true);
+assert.equal(c.schedule(a,0,now).dueAt,now+600000);assert.equal(c.schedule(a,3,now).dueAt,now+4*c.DAY);
+assert.ok(c.csv([{...a,text:'=1+1'}]).includes("'=1+1"));
+assert.equal(c.clean({type:'unknown',text:'bad'}),null);
+console.log('Core tests passed.');
