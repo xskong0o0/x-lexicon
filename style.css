@@ -208,3 +208,8 @@ dialog .actions { margin-top: var(--space-4); }
   .reviewcard { min-height: var(--review-min-height); padding: var(--space-6) 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Pronunciation uses the same shared layout and theme tokens. */
+.voice-fields { max-width: var(--content-width); }
+.voice-actions { margin-top: var(--space-2); }
+.voice-actions .secondary { overflow-wrap: anywhere; min-width: 0; }
