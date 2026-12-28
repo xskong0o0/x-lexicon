@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="X Lexicon">
 <title>X Lexicon</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=1.1.0">
 </head>
 <body>
 <div class="shell">
@@ -36,7 +36,7 @@
 <div id="recentItems"></div>
 </div>
 </section>
-<section id="libraryPage" class="page"><div class="eyebrow" data-i="collection">YOUR COLLECTION</div><div class="section-head page-head"><h1 data-i="library">Wordbook</h1><button class="primary" id="addManual" data-i="add">+ Add</button></div>
+<section id="libraryPage" class="page"><div class="eyebrow" data-i="collection">YOUR COLLECTION</div><div class="section-head page-head"><h1 data-i="library">Wordbook</h1><div class="wordbook-actions"><button class="outline listen-launch" id="listenOpen" data-i="listen">▶ Listen</button><button class="primary" id="addManual" data-i="add">+ Add</button></div></div>
 <div class="stats-line" id="libraryStats"></div>
 <div class="toolbar"><input id="filter" type="search" placeholder="Filter wordbook…" aria-label="Filter wordbook"><select id="sort" aria-label="Sort"><option value="recent">Recently updated</option><option value="az">A–Z</option><option value="due">Review due</option></select></div>
 <div class="searchtypes" id="libraryFilters"><button data-filter="all" class="chip active" data-i="all">All</button><button data-filter="word" class="chip" data-i="word">Word</button><button data-filter="phrase" class="chip" data-i="phrase">Phrase</button><button data-filter="sentence" class="chip" data-i="sentence">Sentence</button><button data-filter="concept" class="chip" data-i="concept">Concept</button></div>
@@ -47,10 +47,30 @@
 <form id="authForm" hidden class="authform"><input type="email" id="email" placeholder="Email" aria-label="Email" required autocomplete="email"><input type="password" id="password" placeholder="Password (6+ characters)" aria-label="Password" required minlength="6" autocomplete="current-password"><div class="actions"><button class="primary" id="signIn" data-i="signIn">Sign in</button><button type="button" class="outline" id="signUp" data-i="signUp">Create account</button></div></form><div id="accountActions" hidden class="actions"><button class="primary" id="syncNow" data-i="syncNow">Sync now</button><button class="outline" id="signOut" data-i="signOut">Sign out</button></div><div id="syncError" class="error" aria-live="polite"></div></div>
 <div class="setting-section"><h2 data-i="onlineServices">Online lookup</h2><p data-i="privacy">English lookup uses Free Dictionary API; Chinese translation is optional and sends only the queried text to MyMemory. Do not query confidential text.</p><label class="toggle"><input id="translateToggle" type="checkbox" checked><span data-i="translate">Enable online Chinese translation</span></label></div>
 <div class="setting-section"><h2 data-i="backup">Backup & data</h2><p data-i="backupDesc">Export or merge your collection. Keep a backup before clearing browser data.</p><div class="actions"><button class="outline" id="exportJson">Export JSON</button><button class="outline" id="exportCsv">Export CSV</button><button class="outline" id="importJson">Import JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div>
-<div class="setting-section"><h2 data-i="install">Install</h2><p data-i="installHelp">iPhone: Safari → Share → Add to Home Screen. Mac: Safari → File → Add to Dock (macOS Sonoma or newer), or use Chrome's install option.</p><p class="secondary">X Lexicon · Version 1.0</p></div></section>
+<div class="setting-section"><h2 data-i="install">Install</h2><p data-i="installHelp">iPhone: Safari → Share → Add to Home Screen. Mac: Safari → File → Add to Dock (macOS Sonoma or newer), or use Chrome's install option.</p><p class="secondary">X Lexicon · Version 1.1</p></div></section>
 </main></div>
 <dialog id="editDialog"><form id="editForm"><div class="section-head"><h2 data-i="edit">Entry</h2><button type="button" class="quiet" id="closeEdit" aria-label="Close">✕</button></div><label data-i="text">Text</label><textarea id="editText" rows="2" required maxlength="500"></textarea><label data-i="type">Type</label><select id="editType"><option value="word">Word</option><option value="phrase">Phrase</option><option value="sentence">Sentence</option><option value="concept">Concept</option></select><label data-i="meaningCN">Chinese meaning</label><textarea id="editCN" rows="2" maxlength="3000"></textarea><label data-i="meaningEN">English definition / explanation</label><textarea id="editEN" rows="3" maxlength="6000"></textarea><label data-i="example">Example / context</label><textarea id="editExample" rows="2" maxlength="3000"></textarea><label data-i="notes">Notes / source</label><textarea id="editNotes" rows="2" maxlength="5000"></textarea><label data-i="tags">Tags (comma-separated)</label><input id="editTags" maxlength="500" placeholder="AI, research, daily"><div class="actions"><button class="primary" data-i="save">Save</button><button type="button" class="quiet danger" id="deleteEntry" data-i="delete">Delete</button></div></form></dialog>
 <dialog id="installDialog"><h2 data-i="install">Install</h2><p data-i="installHelp">iPhone: Safari → Share → Add to Home Screen. Mac: Safari → File → Add to Dock (macOS Sonoma or newer), or use Chrome's install option.</p><button class="primary" id="closeInstall">OK</button></dialog>
+<dialog id="listenDialog" aria-labelledby="listenTitle">
+<div class="section-head"><h2 id="listenTitle" data-i="listenTitle">Listen & memorize</h2><button class="quiet listen-close" type="button" id="listenClose" aria-label="Close">✕</button></div>
+<div class="listen-now">
+<div class="listen-meta"><span id="listenCount" class="secondary">0 / 0</span><span id="listenPhase" class="secondary" role="status"></span></div>
+<progress id="listenProgress" value="0" max="1" aria-label="Playback progress"></progress>
+<div id="listenWord" class="listen-word">—</div><div id="listenPhonetic" class="listen-phonetic"></div><div id="listenMeaning" class="listen-meaning"></div><p id="listenExample" class="listen-example" hidden></p>
+</div>
+<div class="listen-controls"><button type="button" class="outline" id="listenPrev" data-i="listenPrev">⏮ Previous</button><button type="button" class="primary listen-play" id="listenPlay">▶ Play</button><button type="button" class="outline" id="listenNext" data-i="listenNext">Next ⏭</button></div>
+<div class="listen-status"><span id="listenNotice" class="secondary" role="status"></span><button type="button" class="quiet" id="listenStop" data-i="listenStop">Stop</button></div>
+<div class="listen-options"><h3 data-i="listenOptions">Playback settings</h3>
+<div class="listen-fields">
+<label><span data-i="listenVoice">English accent</span><select id="listenVoice"><option value="en-GB" data-i="listenUK">British (UK)</option><option value="en-US" data-i="listenUS">American (US)</option></select></label>
+<label><span data-i="listenRate">Speed</span><select id="listenRate"><option value="0.7">0.7×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select></label>
+<label><span data-i="listenRepeat">English repetitions</span><select id="listenRepeat"><option value="1" data-i="listenOnce">Once</option><option value="2" data-i="listenTwice">Twice</option><option value="3" data-i="listenThrice">Three times</option></select></label>
+<label><span data-i="listenGap">Gap between entries</span><select id="listenGap"><option value="0" data-i="listenNoGap">No gap</option><option value="1" data-i="listenOneSec">1 second</option><option value="2" data-i="listenTwoSec">2 seconds</option><option value="3" data-i="listenThreeSec">3 seconds</option><option value="5" data-i="listenFiveSec">5 seconds</option><option value="10" data-i="listenTenSec">10 seconds</option></select></label>
+<label><span data-i="listenOrder">Order</span><select id="listenOrder"><option value="list" data-i="listenListOrder">Wordbook order</option><option value="shuffle" data-i="listenShuffle">Shuffle</option></select></label>
+<label><span data-i="listenLoop">Loop</span><select id="listenLoop"><option value="none" data-i="listenNoLoop">Play once</option><option value="list" data-i="listenLoopList">Repeat playlist</option><option value="one" data-i="listenLoopOne">Repeat current entry</option></select></label>
+</div><div class="listen-switches"><label class="toggle"><input id="listenCN" type="checkbox"><span data-i="listenCN">Chinese meaning</span></label><label class="toggle"><input id="listenEN" type="checkbox"><span data-i="listenEN">English definition</span></label><label class="toggle"><input id="listenExamples" type="checkbox"><span data-i="listenExamples">Example sentence</span></label></div>
+<p class="secondary listen-hint" data-i="listenHint">Plays the current filtered wordbook. Keep this app visible for reliable playback. Tap pause or close to stop audio.</p></div>
+</dialog>
 <div id="toast" role="status"></div>
-<script src="./core.js"></script><script src="./seed.js"></script><script src="./app.js"></script>
+<script src="./core.js"></script><script src="./seed.js"></script><script src="./listen.js?v=1.1.0"></script><script src="./app.js?v=1.1.0"></script>
 </body></html>
