@@ -1,0 +1,80 @@
+/* X Lexicon · Design System
+   Theme tokens are the single source of truth for all screens.
+   Change this file to retheme the application. Component layout lives in style.css. */
+:root {
+  color-scheme: light;
+  /* Palette / semantic color roles */
+  --canvas: #ffffff;
+  --ink: #171717;
+  --body-ink: #333333;
+  --muted: #656565;
+  --subtle: #858585;
+  --line: #dedede;
+  --line-strong: #a4a4a4;
+  --wash: #f5f5f5;
+  --accent: var(--ink);
+  --on-accent: var(--canvas);
+  --overlay: rgb(255 255 255 / 94%);
+  --selection: #e8e8e8;
+  /* Typography. English serif content, compact display/navigation font. */
+  --font-display: 'Yanone Kaffeesatz', 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Lora', Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-cn: 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+  --weight-regular: 400;
+  --weight-emphasis: 700;
+  --type-caption: 12px;
+  --type-small: 14px;
+  --type-body: 16px;
+  --type-lead: 19px;
+  --type-nav: 19px;
+  --type-section: 26px;
+  --type-page: clamp(31px, 3.2vw, 42px);
+  --type-brand: clamp(32px, 3.5vw, 48px);
+  --type-word: clamp(30px, 4vw, 46px);
+  --line-height: 1.65;
+  --line-height-tight: 1.12;
+  /* Spacing / geometry */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --page-gutter: clamp(24px, 5vw, 72px);
+  --content-width: 860px;
+  --rail-width: 72px;
+  --header-height: 80px;
+  --control-height: 44px;
+  --icon-size: 22px;
+  --line-width: 1px;
+  --focus-width: 2px;
+  --dialog-width: 660px;
+  --dialog-gutter: clamp(20px, 4vw, 36px);
+  --radius: 0px;
+  --tap-radius: 2px;
+  --rail-expand: 192px;
+  --mobile-nav-height: 64px;
+  /* Motion — low-amplitude, no persistent decorative animation */
+  --motion-fast: 160ms;
+  --motion-normal: 280ms;
+  --motion-slow: 420ms;
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --hover-shift: 2px;
+  --reveal-shift: 6px;
+  --quiet-opacity: .55;
+  --hover-opacity: .80;
+  --dim-opacity: .65;
+  --translation-scale: .75em;
+  --review-min-height: 210px;
+  --listen-definition-max: 120px;
+  --listen-example-max: 100px;
+  --auth-form-width: 440px;
+}
+
+/* Responsive token overrides belong to the same theme contract. */
+@media (max-width: 740px), (hover:none) and (max-width: 1024px) {
+  :root { --header-height: 62px; --page-gutter: 22px; --space-7: 38px; --space-8: 48px; --type-brand: 35px; --type-page: 34px; --type-section: 24px; --review-min-height: 190px; }
+}
